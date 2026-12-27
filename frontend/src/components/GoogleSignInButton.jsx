@@ -50,6 +50,8 @@ export default function GoogleSignInButton({ onCredential, disabled, theme }) {
           return;
         }
         containerRef.current.innerHTML = "";
+        const isMobile =
+          typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
         window.google.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
           callback: (response) => {
@@ -60,6 +62,12 @@ export default function GoogleSignInButton({ onCredential, disabled, theme }) {
           auto_select: false,
           cancel_on_tap_outside: true,
           use_fedcm_for_button: true,
+          ...(isMobile
+            ? {
+                ux_mode: "redirect",
+                login_uri: `${window.location.origin}/api/auth/google/redirect`,
+              }
+            : {}),
         });
 
         window.google.accounts.id.renderButton(containerRef.current, {

@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -96,6 +97,55 @@ export function createApp({
     }
     return callback(new Error("Origin not allowed by CORS."));
   };
+
+  // Google Identity Services redirect callback (mobile): originates from accounts.google.com,
+  // so register BEFORE /api CORS middleware. Validates g_csrf_token double-submit cookie only;
+  // credential verification and user lookup happen via the existing POST /api/auth/google.
+  app.post(
+    "/api/auth/google/redirect",
+    express.urlencoded({ extended: false }),
+    (req, res) => {
+      const cookieHeader = req.headers.cookie || "";
+      let cookieCsrf = "";
+      for (const part of cookieHeader.split(";")) {
+        const idx = part.indexOf("=");
+        if (idx === -1) continue;
+        const name = part.slice(0, idx).trim();
+        if (name === "g_csrf_token") {
+          try {
+            cookieCsrf = decodeURIComponent(part.slice(idx + 1).trim());
+          } catch {
+            cookieCsrf = part.slice(idx + 1).trim();
+          }
+          break;
+        }
+      }
+
+      const bodyCsrf = typeof req.body?.g_csrf_token === "string" ? req.body.g_csrf_token : "";
+      const credential = typeof req.body?.credential === "string" ? req.body.credential : "";
+
+      if (!cookieCsrf || !bodyCsrf) {
+        return res.status(400).json({ error: "Missing CSRF token.", code: "CSRF_MISSING" });
+      }
+      const a = Buffer.from(cookieCsrf);
+      const b = Buffer.from(bodyCsrf);
+      if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+        return res.status(400).json({ error: "Invalid CSRF token.", code: "CSRF_MISMATCH" });
+      }
+      if (!credential) {
+        return res.status(400).json({ error: "Missing credential.", code: "CREDENTIAL_MISSING" });
+      }
+
+      res.cookie("g_cred", credential, {
+        secure: true,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 60 * 1000,
+        httpOnly: false,
+      });
+      return res.redirect(303, "/");
+    }
+  );
 
   app.use("/api", cors(corsDelegate));
 

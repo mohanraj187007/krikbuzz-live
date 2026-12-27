@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import arenaHeroImg from "../assets/cricket-arena-hero.jpg";
 import indianBatsmanImg from "../assets/indian-batsman.png";
 import australianPlayerImg from "../assets/australian-player.png";
@@ -72,6 +72,27 @@ export default function AuthPage() {
   const passwordRules = useMemo(() => checkPasswordRules(password), [password]);
   const strength = useMemo(() => getPasswordStrength(passwordRules), [passwordRules]);
   const isSignup = mode === "signup";
+  const handledRedirectCredRef = useRef(false);
+
+  useEffect(() => {
+    if (handledRedirectCredRef.current || typeof document === "undefined") return;
+    const match = document.cookie.match(/(?:^|;\s*)g_cred=([^;]+)/);
+    if (!match) return;
+    handledRedirectCredRef.current = true;
+    // Delete the short-lived cookie immediately before sending to /api/auth/google.
+    document.cookie = "g_cred=; Path=/; Max-Age=0; SameSite=Lax; Secure";
+    document.cookie = "g_cred=; Path=/; Max-Age=0; SameSite=Lax";
+    let credential = "";
+    try {
+      credential = decodeURIComponent(match[1]);
+    } catch {
+      credential = match[1];
+    }
+    if (credential) {
+      void handleGoogleCredential(credential);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function switchMode(nextMode) {
     setMode(nextMode);
@@ -304,10 +325,6 @@ export default function AuthPage() {
                 theme="light"
               />
             </div>
-
-            <p className="ref-welcome-sub" style={{ textAlign: "center", margin: "8px 0 0" }}>
-              Google sign-in not working on your phone? Use email and password.
-            </p>
 
             <div className="ref-divider" role="separator">
               OR
