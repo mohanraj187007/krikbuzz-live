@@ -305,6 +305,10 @@ export default function AuthPage() {
               />
             </div>
 
+            <p className="ref-welcome-sub" style={{ textAlign: "center", margin: "8px 0 0" }}>
+              Google sign-in not working on your phone? Use email and password.
+            </p>
+
             <div className="ref-divider" role="separator">
               OR
             </div>
