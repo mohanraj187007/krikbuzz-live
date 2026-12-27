@@ -99,7 +99,15 @@ const app = createApp({
 });
 
 const server = http.createServer(app);
+server.keepAliveTimeout = 120000;
+server.headersTimeout = 121000;
 wsHub = createWebSocketHub({ server, matchService, path: "/ws" });
+
+const MEMORY_LOG_INTERVAL_MS = 5 * 60 * 1000;
+const memoryLogTimer = setInterval(() => {
+  console.log(`[memory] ${new Date().toISOString()}`, process.memoryUsage());
+}, MEMORY_LOG_INTERVAL_MS);
+memoryLogTimer.unref?.();
 
 async function start() {
   await matchService.seedDemoMatch();
@@ -132,6 +140,7 @@ let shuttingDown = false;
 async function shutdown(signal) {
   if (shuttingDown) return;
   shuttingDown = true;
+  clearInterval(memoryLogTimer);
   console.log(`Received ${signal}. Shutting down gracefully...`);
   try {
     commentaryWorker.stop();
@@ -150,6 +159,16 @@ async function shutdown(signal) {
 
 process.on("SIGINT", () => void shutdown("SIGINT"));
 process.on("SIGTERM", () => void shutdown("SIGTERM"));
+
+process.on("uncaughtException", (err) => {
+  console.error(`[uncaughtException] ${new Date().toISOString()}`, err?.stack || err);
+  process.exit(1);
+});
+
+process.on("unhandledRejection", (reason) => {
+  console.error(`[unhandledRejection] ${new Date().toISOString()}`, reason?.stack || reason);
+  process.exit(1);
+});
 
 start().catch((err) => {
   console.error("Failed to start Krikbuzz Live backend:", err.message);
