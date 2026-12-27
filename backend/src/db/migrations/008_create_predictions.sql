@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS predictions (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  match_id VARCHAR(64) NOT NULL,
+  cycle_id BIGINT UNSIGNED NOT NULL,
+  user_id BIGINT UNSIGNED NOT NULL,
+  innings TINYINT UNSIGNED NOT NULL,
+  over_number INT UNSIGNED NOT NULL COMMENT '1-indexed over number (1..20)',
+  bucket ENUM('0-5', '6-10', '11+') NOT NULL,
+  status ENUM('pending', 'settled', 'void') NOT NULL DEFAULT 'pending',
+  actual_runs INT UNSIGNED NULL,
+  actual_bucket ENUM('0-5', '6-10', '11+') NULL,
+  is_shortened_over TINYINT(1) NOT NULL DEFAULT 0,
+  points TINYINT UNSIGNED NULL,
+  settled_at TIMESTAMP(3) NULL,
+  created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_predictions_user_scope (user_id, match_id, cycle_id, innings, over_number),
+  KEY idx_predictions_settlement (match_id, cycle_id, innings, over_number, status),
+  KEY idx_predictions_leaderboard (match_id, cycle_id, status, user_id),
+  CONSTRAINT fk_predictions_match FOREIGN KEY (match_id) REFERENCES matches (id) ON DELETE CASCADE,
+  CONSTRAINT fk_predictions_cycle FOREIGN KEY (cycle_id) REFERENCES match_cycles (id) ON DELETE CASCADE,
+  CONSTRAINT fk_predictions_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

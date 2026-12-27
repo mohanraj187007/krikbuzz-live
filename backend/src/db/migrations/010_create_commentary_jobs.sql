@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS commentary_jobs (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  match_id VARCHAR(64) NOT NULL,
+  cycle_id BIGINT UNSIGNED NOT NULL,
+  innings TINYINT UNSIGNED NOT NULL,
+  ball_seq BIGINT UNSIGNED NOT NULL,
+  payload_json JSON NOT NULL,
+  status ENUM('pending', 'processing', 'completed', 'failed', 'unavailable') NOT NULL DEFAULT 'pending',
+  commentary_text VARCHAR(320) NULL,
+  attempts INT UNSIGNED NOT NULL DEFAULT 0,
+  max_attempts INT UNSIGNED NOT NULL DEFAULT 3,
+  next_retry_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  last_error VARCHAR(255) NULL,
+  created_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  updated_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_commentary_match_seq (match_id, ball_seq),
+  KEY idx_commentary_pending (status, next_retry_at),
+  KEY idx_commentary_cycle (match_id, cycle_id, ball_seq),
+  CONSTRAINT fk_commentary_match FOREIGN KEY (match_id) REFERENCES matches (id) ON DELETE CASCADE,
+  CONSTRAINT fk_commentary_cycle FOREIGN KEY (cycle_id) REFERENCES match_cycles (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Environment files (preserve examples)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Builds
+dist/
+build/
+frontend/dist/
+backend/dist/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local database certificates / public keys / backups
+backend/certs/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+backups/
+*.bak
+*.dump
+*.sql.gz
+
+# Test & runtime artifacts
+coverage/
+*.pid
+*.tmp
+.cache/

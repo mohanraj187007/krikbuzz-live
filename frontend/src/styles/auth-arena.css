@@ -1,0 +1,1324 @@
+/* ===========================
+   Krikbuzz Live — Reference-Matched Cinematic Cricket Arena (1648 x 928 Blueprint)
+   Strictly scoped to `.ref-arena-root` so authenticated dashboard stays untouched.
+   =========================== */
+
+.ref-arena-root {
+  --ref-bg: #080d24;
+  --ref-navy: #101c32;
+  --ref-blue: #2563eb;
+  --ref-purple: #7c3aed;
+  --ref-cyan: #22d3ee;
+  --ref-amber: #f59e0b;
+  --ref-emerald: #10b981;
+  --ref-red: #ef4444;
+  --ref-white: #f8fafc;
+  --ref-slate: #94a3b8;
+  --ref-font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ref-font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--ref-bg);
+  color: var(--ref-white);
+  font-family: var(--ref-font-body);
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+}
+
+.ref-arena-root *,
+.ref-arena-root *::before,
+.ref-arena-root *::after {
+  box-sizing: border-box;
+}
+
+.ref-arena-root :focus-visible {
+  outline: 2px solid var(--ref-cyan);
+  outline-offset: 2px;
+}
+
+/* Continuous full-screen stadium backdrop (NO vertical divider) */
+.ref-stadium-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Light vignette — keeps stadium, floodlights, players & green pitch clearly visible */
+.ref-stadium-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 13, 36, 0.56) 0%, rgba(8, 13, 36, 0.14) 24%, rgba(8, 13, 36, 0.24) 68%, rgba(8, 13, 36, 0.45) 100%),
+    radial-gradient(circle at 30% 42%, rgba(8, 13, 36, 0.12) 0%, rgba(8, 13, 36, 0.44) 78%);
+}
+
+/* Compact Top Navigation Bar (clean top-right, zero competition badge) */
+.ref-topbar {
+  position: relative;
+  z-index: 10;
+  height: 58px;
+  padding: 12px 3.2% 0 5.5%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ref-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626, #ef4444);
+  color: #ffffff;
+  font-family: var(--ref-font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.ref-topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ref-topbar-link {
+  border: none;
+  background: transparent;
+  color: #f1f5f9;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  cursor: pointer;
+  position: relative;
+  transition: color 150ms ease;
+}
+
+.ref-topbar-link:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: rgba(148, 163, 184, 0.45);
+}
+
+.ref-topbar-link:hover {
+  color: var(--ref-cyan);
+}
+
+/* Main 60/40 Canvas (reference: 1648 x 928) */
+.ref-canvas {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 60.4%) minmax(0, 39.6%);
+  align-items: center;
+  padding: 18px 3.2% 36px 2.2%;
+  gap: 12px;
+}
+
+/* Left Hero (~60%) */
+.ref-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 1% 108px;
+  gap: 8px;
+}
+
+.ref-trio-stage {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  height: 345px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ref-player {
+  position: absolute;
+  bottom: -34px;
+  height: 390px;
+  width: auto;
+  max-width: 39%;
+  object-fit: contain;
+  object-position: center top;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+  filter: drop-shadow(0 12px 28px rgba(8, 13, 36, 0.75));
+}
+
+.ref-player--india {
+  left: -3%;
+}
+
+.ref-player--aus {
+  right: -3%;
+}
+
+.ref-crest-pos {
+  position: relative;
+  z-index: 2;
+  margin-bottom: -14px;
+  pointer-events: none;
+}
+
+.arena-crest-img {
+  display: block;
+  width: 360px;
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgba(4, 8, 22, 0.72));
+}
+
+.ref-hero-copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ref-headline {
+  margin: 0;
+  font-family: var(--ref-font-display);
+  font-size: clamp(2rem, 3.1vw, 3.35rem);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(8, 13, 36, 0.92);
+  white-space: nowrap;
+}
+
+.ref-tricolor {
+  margin: 0;
+  font-family: var(--ref-font-display);
+  font-size: clamp(1.35rem, 2.25vw, 2.25rem);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-shadow: 0 4px 16px rgba(8, 13, 36, 0.92);
+}
+
+.ref-live-blue { color: #38bdf8; }
+.ref-predict-gold { color: #facc15; }
+.ref-interact-purple { color: #a855f7; }
+
+.ref-desc {
+  margin: 8px 0 0;
+  font-size: clamp(0.92rem, 1.15vw, 1.1rem);
+  line-height: 1.48;
+  color: #f1f5f9;
+  text-shadow: 0 2px 12px rgba(8, 13, 36, 0.95);
+  max-width: 58ch;
+}
+
+/* Five Equal Square-ish Glass Feature Cards in ONE Row */
+.ref-feature-row {
+  width: 100%;
+  max-width: 740px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.ref-feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 8px;
+  min-height: 112px;
+  border-radius: 18px;
+  background: rgba(12, 22, 44, 0.78);
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ref-feature-icon {
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.ref-feature-icon.is-red { color: #ef4444; }
+.ref-feature-icon.is-blue { color: #38bdf8; }
+.ref-feature-icon.is-emerald { color: #34d399; }
+.ref-feature-icon.is-amber { color: #facc15; }
+.ref-feature-icon.is-purple { color: #a855f7; }
+
+.ref-feature-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+/* Right Floating Translucent Glass Auth Panel */
+.ref-auth-col {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.ref-auth-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 28px 34px 26px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(16, 28, 50, 0.88) 0%, rgba(10, 17, 36, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(96, 165, 250, 0.45);
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 32px -12px rgba(37, 99, 235, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Pill Tabs */
+.ref-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.ref-tab {
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(51, 65, 85, 0.55);
+  background: rgba(16, 28, 50, 0.72);
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ref-tab.is-active {
+  background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
+  color: #ffffff;
+  border-color: rgba(147, 197, 253, 0.45);
+  box-shadow: 0 6px 18px -8px rgba(37, 99, 235, 0.7);
+}
+
+/* Welcome row */
+.ref-welcome-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.ref-welcome-icon {
+  color: #22d3ee;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.ref-welcome-title {
+  margin: 0;
+  font-family: var(--ref-font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.ref-welcome-sub {
+  margin: 3px 0 0;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.ref-alert {
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  color: #fecaca;
+}
+
+.ref-google-pill {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.ref-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.ref-divider::before,
+.ref-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.35);
+}
+
+.ref-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.ref-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ref-input-icon {
+  position: absolute;
+  left: 14px;
+  color: #cbd5e1;
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.ref-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  background: rgba(26, 40, 68, 0.72);
+  color: #f8fafc;
+  font-size: 0.96rem;
+}
+
+.ref-field input::placeholder {
+  color: #cbd5e1;
+  opacity: 0.78;
+}
+
+.ref-field input.has-leading-icon {
+  padding-left: 44px;
+}
+
+.ref-field input.has-toggle {
+  padding-right: 46px;
+}
+
+.ref-field input:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
+}
+
+.ref-pw-toggle {
+  position: absolute;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.ref-field-error {
+  margin: 5px 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fca5a5;
+}
+
+.ref-submit {
+  margin-top: 6px;
+  height: 52px;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb 0%, #6366f1 55%, #8b5cf6 100%);
+  color: #ffffff;
+  font-family: var(--ref-font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 12px 28px -10px rgba(99, 102, 241, 0.72);
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.ref-submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.ref-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ref-switch {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.ref-link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #22d3ee;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ref-link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Bottom 3-column security strip */
+.ref-security-strip {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.ref-sec-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1.25;
+}
+
+.ref-sec-icon.is-blue { color: #60a5fa; }
+.ref-sec-icon.is-cyan { color: #22d3ee; }
+
+.ref-sec-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+.ref-google-g {
+  font-family: var(--ref-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #4285f4, #34a853, #fbbc05, #ea4335);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ref-auth-card .google-unavailable {
+  background: rgba(16, 28, 50, 0.8);
+  border-color: rgba(148, 163, 184, 0.36);
+  color: #cbd5e1;
+  border-radius: 999px;
+}
+
+.ref-auth-card .google-unavailable strong {
+  color: #ffffff;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .ref-headline {
+    white-space: normal;
+  }
+
+  .ref-feature-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .ref-topbar-nav {
+    display: none;
+  }
+
+  .ref-canvas {
+    grid-template-columns: 1fr;
+    padding: 16px 16px 32px;
+    gap: 24px;
+  }
+
+  .ref-auth-col {
+    order: 1;
+    justify-content: center;
+  }
+
+  .ref-hero {
+    order: 2;
+    padding-bottom: 40px;
+  }
+
+  .ref-trio-stage {
+    height: 210px;
+  }
+
+  .ref-player {
+    height: 215px;
+    bottom: -14px;
+    max-width: 30%;
+  }
+
+  .ref-desc-br {
+    display: none;
+  }
+
+  .ref-feature-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 440px) {
+  .ref-auth-card {
+    padding: 20px 16px;
+    border-radius: 22px;
+  }
+
+  .ref-security-strip {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ref-sec-divider {
+    display: none;
+  }
+
+  .ref-welcome-title {
+    font-size: 1.28rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ref-arena-root *,
+  .ref-arena-root *::before,
+  .ref-arena-root *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+ * Clean Mobile Layout (< 768px ONLY) for Login / Create Account
+ * Desktop layout (>= 768px) & all auth logic remain 100% untouched.
+ * Sign In fits comfortably at 360x640 with min-height: 100dvh & clamp().
+ * No overflow: hidden used anywhere.
+ * ============================================================================ */
+
+@media (max-width: 767px) {
+  .ref-arena-root {
+    min-height: 100dvh;
+    justify-content: center;
+  }
+
+  /* Hide non-essential elements on mobile */
+  .ref-topbar,
+  .ref-player,
+  .ref-desc,
+  .ref-feature-row,
+  .ref-tabs,
+  .ref-welcome-row,
+  .ref-security-strip {
+    display: none;
+  }
+
+  .ref-canvas {
+    grid-template-columns: 1fr;
+    align-content: center;
+    justify-items: center;
+    padding: clamp(12px, 3vh, 24px) 16px clamp(16px, 3vh, 28px);
+    gap: clamp(8px, 1.8vh, 14px);
+    flex: 1 0 auto;
+  }
+
+  /* Top: Logo + tagline */
+  .ref-hero {
+    order: 1;
+    width: 100%;
+    padding: 0;
+    gap: clamp(4px, 1vh, 8px);
+  }
+
+  .ref-trio-stage {
+    height: auto;
+    max-width: none;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .ref-crest-pos {
+    margin-bottom: 0;
+  }
+
+  .arena-crest-img {
+    width: clamp(96px, 17vh, 112px);
+    height: auto;
+  }
+
+  .ref-arena-root[data-mode="signup"] .arena-crest-img {
+    width: clamp(68px, 11vh, 82px);
+  }
+
+  .ref-hero-copy {
+    gap: 2px;
+  }
+
+  .ref-headline {
+    font-size: clamp(1.05rem, 4.6vw, 1.25rem);
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  .ref-tricolor {
+    font-size: clamp(0.84rem, 3.6vw, 0.96rem);
+    line-height: 1.2;
+  }
+
+  /* Auth Card: Form -> OR -> Google -> Switch Link */
+  .ref-auth-col {
+    order: 2;
+    width: 100%;
+    max-width: 400px;
+    justify-content: center;
+  }
+
+  .ref-auth-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(16px, 3vh, 22px) 16px;
+    border-radius: 22px;
+  }
+
+  .ref-alert {
+    order: 0;
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    font-size: 0.8rem;
+  }
+
+  .ref-form {
+    order: 1;
+    gap: clamp(9px, 1.6vh, 12px);
+  }
+
+  .ref-field input {
+    height: clamp(42px, 6.6vh, 46px);
+    font-size: 0.92rem;
+    border-radius: 12px;
+  }
+
+  .ref-submit {
+    margin-top: 2px;
+    height: clamp(44px, 6.8vh, 48px);
+    font-size: 0.98rem;
+  }
+
+  .ref-divider {
+    order: 2;
+    margin: clamp(10px, 1.8vh, 14px) 0;
+    font-size: 0.74rem;
+  }
+
+  .ref-google-pill {
+    order: 3;
+  }
+
+  .ref-switch {
+    order: 4;
+    margin-top: clamp(10px, 1.8vh, 14px);
+    font-size: 0.86rem;
+  }
+
+  /* Create Account: show password rules in 2 columns ONLY while typing */
+  .arena-strength[data-pw-typing="false"] {
+    display: none;
+  }
+
+  .arena-strength[data-pw-typing="true"] {
+    margin-top: 6px;
+  }
+
+  .arena-rules-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+    padding-left: 16px;
+    margin: 6px 0 0;
+    font-size: 0.72rem;
+  }
+}
+
+/* Mobile Sign In Hero Banner: India Player | Krikbuzz Logo | Australia Player (< 768px) */
+@media (max-width: 767px) {
+  .ref-arena-root[data-mode="login"] .ref-trio-stage {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    height: auto;
+    margin-bottom: 2px;
+  }
+
+  .ref-arena-root[data-mode="login"] .ref-player {
+    display: block;
+    position: static;
+    height: clamp(110px, 24dvh, 190px);
+    width: auto;
+    max-width: 34%;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: none;
+    flex: 0 1 auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+  }
+
+  .ref-arena-root[data-mode="login"] .ref-player--india {
+    order: 1;
+  }
+
+  .ref-arena-root[data-mode="login"] .ref-crest-pos {
+    order: 2;
+    flex: 0 0 auto;
+    margin-bottom: 8px;
+  }
+
+  .ref-arena-root[data-mode="login"] .ref-player--aus {
+    order: 3;
+  }
+
+  .ref-arena-root[data-mode="login"] .arena-crest-img {
+    width: clamp(92px, 16dvh, 118px);
+    height: auto;
+  }
+
+  /* Keep players hidden in Create Account view */
+  .ref-arena-root[data-mode="signup"] .ref-player {
+    display: none;
+  }
+
+  /* Shorter viewports (e.g. 360x640): tighten banner so Sign In fits with zero scroll */
+  @media (max-height: 650px) {
+    .ref-arena-root[data-mode="login"] .ref-player {
+      height: clamp(96px, 19dvh, 130px);
+    }
+
+    .ref-arena-root[data-mode="login"] .arena-crest-img {
+      width: clamp(82px, 13dvh, 98px);
+    }
+
+    .ref-arena-root[data-mode="login"] .ref-canvas {
+      padding-top: 8px;
+      padding-bottom: 10px;
+      gap: 6px;
+    }
+  }
+}
+
+/* Mobile Bottom-Sheet Login Layout (< 768px ONLY) */
+.ref-mobile-welcome {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .ref-topbar {
+    display: none;
+  }
+
+  .ref-arena-root {
+    min-height: 100dvh;
+    justify-content: flex-end;
+  }
+
+  .ref-canvas {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    flex: 1 0 auto;
+    padding: 0;
+    gap: 0;
+  }
+
+  /* Middle area: welcome text + players/logo banner + tagline centered in remaining space */
+  .ref-hero {
+    order: 1;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 12px 12px;
+    gap: 6px;
+  }
+
+  .ref-mobile-welcome {
+    display: block;
+    margin: 0 0 auto;
+    font-family: var(--ref-font-display);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #f8fafc;
+    text-align: center;
+    text-shadow: 0 2px 12px rgba(8, 13, 36, 0.85);
+  }
+
+  .ref-arena-root[data-mode="login"] .ref-player {
+    height: clamp(110px, 24dvh, 190px);
+    width: auto;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  /* Bottom-docked full-width login sheet (rounded top corners only) */
+  .ref-auth-col {
+    order: 2;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    justify-content: stretch;
+  }
+
+  .ref-auth-card {
+    width: 100%;
+    max-width: none;
+    border-radius: 26px 26px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Screens shorter than 700px (e.g. 360x640): hide welcome text & shrink banner so Sign In fits without scrolling */
+  @media (max-height: 699px) {
+    .ref-mobile-welcome {
+      display: none;
+    }
+
+    .ref-hero {
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
+      gap: 4px;
+    }
+
+    .ref-arena-root[data-mode="login"] .ref-player {
+      height: clamp(92px, 18dvh, 126px);
+    }
+
+    .ref-arena-root[data-mode="login"] .arena-crest-img {
+      width: clamp(78px, 12dvh, 96px);
+    }
+
+    .ref-auth-card {
+      padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .ref-divider {
+      margin: 8px 0;
+    }
+
+    .ref-switch {
+      margin-top: 8px;
+    }
+  }
+}
+
+/* Keep "Welcome to Krikbuzz Live" visible on all mobile heights; shrink players first on short screens */
+@media (max-width: 767px) {
+  .ref-mobile-welcome {
+    display: block !important;
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+  }
+
+  .ref-arena-root[data-mode="login"] .ref-player {
+    height: clamp(110px, 24dvh, 190px);
+    width: auto;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  @media (max-height: 700px) {
+    .ref-mobile-welcome {
+      display: block !important;
+      font-size: 19px;
+      margin: 0 0 2px;
+    }
+
+    .ref-arena-root[data-mode="login"] .ref-player {
+      height: clamp(82px, 16dvh, 118px);
+    }
+  }
+}
+
+/* Mobile Floating Centered Card Layout (< 768px ONLY) — Packed from Top */
+@media (max-width: 767px) {
+  .ref-arena-root {
+    min-height: 100dvh;
+    justify-content: flex-start;
+  }
+
+  .ref-canvas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 auto;
+    padding: calc(32px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    gap: 14px;
+  }
+
+  .ref-hero {
+    order: 1;
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 0;
+    gap: 12px;
+    justify-content: flex-start;
+  }
+
+  .ref-mobile-welcome {
+    display: block !important;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+  }
+
+  .ref-trio-stage {
+    margin: 0;
+  }
+
+  .ref-arena-root[data-mode="login"] .ref-player {
+    height: clamp(120px, 24dvh, 190px);
+    width: auto;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  /* Centered floating card with all 4 corners rounded */
+  .ref-auth-col {
+    order: 2;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 400px;
+    justify-content: center;
+  }
+
+  .ref-auth-card {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 24px;
+    border: 1.5px solid rgba(96, 165, 250, 0.45);
+    padding: 18px 16px;
+  }
+
+  /* Short screens (400x689, 360x640): shrink images first so nothing scrolls */
+  @media (max-height: 700px) {
+    .ref-canvas {
+      padding-top: calc(16px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      gap: 10px;
+    }
+
+    .ref-hero {
+      gap: 8px;
+    }
+
+    .ref-arena-root[data-mode="login"] .ref-player {
+      height: clamp(92px, 18dvh, 126px);
+    }
+
+    .ref-arena-root[data-mode="login"] .arena-crest-img {
+      width: clamp(80px, 13dvh, 98px);
+    }
+
+    .ref-auth-card {
+      padding: 14px 16px;
+    }
+  }
+}
+
+/* Mobile Sign In Single-Block Order with Compact 5-Feature Row (< 768px ONLY)
+   Uses display: contents on .ref-hero so .ref-feature-row renders below .ref-auth-col
+   without duplicating elements or changing the desktop DOM. */
+@media (max-width: 767px) {
+  .ref-canvas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 auto;
+    padding: calc(6dvh + env(safe-area-inset-top, 0px)) 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+
+  .ref-hero {
+    display: contents;
+  }
+
+  .ref-mobile-welcome {
+    order: 1;
+    display: block !important;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+    text-align: center;
+  }
+
+  .ref-trio-stage {
+    order: 2;
+    margin: 0;
+  }
+
+  .ref-arena-root[data-mode="login"] .ref-player {
+    height: clamp(110px, 22dvh, 180px);
+    width: auto;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .ref-hero-copy {
+    order: 3;
+    margin: 0;
+    gap: 2px;
+  }
+
+  .ref-auth-col {
+    order: 4;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 400px;
+    justify-content: center;
+  }
+
+  /* 5 compact feature tiles in one row (Sign In only) */
+  .ref-arena-root[data-mode="login"] .ref-feature-row {
+    order: 5;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 2px;
+  }
+
+  .ref-arena-root[data-mode="login"] .ref-feature-card {
+    min-height: 56px;
+    padding: 6px 3px;
+    gap: 4px;
+    border-radius: 12px;
+  }
+
+  .ref-arena-root[data-mode="login"] .ref-feature-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ref-arena-root[data-mode="login"] .ref-feature-label {
+    font-size: 10px;
+    line-height: 1.15;
+  }
+
+  /* Create Account: hide players and feature row; natural scrolling allowed */
+  .ref-arena-root[data-mode="signup"] .ref-player,
+  .ref-arena-root[data-mode="signup"] .ref-feature-row {
+    display: none;
+  }
+
+  /* Short screens (< 660px, e.g. 360x640): hide feature row & shrink players */
+  @media (max-height: 659px) {
+    .ref-canvas {
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 8px;
+    }
+
+    .ref-arena-root[data-mode="login"] .ref-feature-row {
+      display: none;
+    }
+
+    .ref-arena-root[data-mode="login"] .ref-player {
+      height: clamp(86px, 16dvh, 118px);
+    }
+
+    .ref-arena-root[data-mode="login"] .arena-crest-img {
+      width: clamp(78px, 12dvh, 96px);
+    }
+  }
+}
+
+/* Mobile Create Account View (< 768px): show players & feature row compactly */
+@media (max-width: 767px) {
+  .ref-arena-root[data-mode="signup"] .ref-canvas {
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-mobile-welcome {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-trio-stage {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    height: auto;
+    margin: 0;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-player {
+    display: block;
+    position: static;
+    height: 80px;
+    width: auto;
+    max-width: 32%;
+    object-fit: contain;
+    object-position: center bottom;
+    pointer-events: none;
+    flex: 0 1 auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.72) 82%, transparent 100%);
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-player--india {
+    order: 1;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-crest-pos {
+    order: 2;
+    margin-bottom: 4px;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-player--aus {
+    order: 3;
+  }
+
+  .ref-arena-root[data-mode="signup"] .arena-crest-img {
+    width: 74px;
+    height: auto;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-auth-card {
+    padding: 12px 14px;
+    border-radius: 20px;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-form {
+    gap: 8px;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-field input,
+  .ref-arena-root[data-mode="signup"] .ref-submit {
+    height: 40px;
+    font-size: 0.9rem;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-divider {
+    margin: 8px 0;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-switch {
+    margin-top: 8px;
+    font-size: 0.82rem;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-feature-row {
+    order: 5;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 0;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-feature-card {
+    min-height: 46px;
+    padding: 4px 2px;
+    gap: 3px;
+    border-radius: 10px;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-feature-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ref-arena-root[data-mode="signup"] .ref-feature-label {
+    font-size: 9.5px;
+    line-height: 1.1;
+  }
+}
